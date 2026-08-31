@@ -1,0 +1,11 @@
+spring:
+  ai:
+    mcp:
+      server:
+        name: mine-image-search-mcp-server
+        version: 0.0.1
+        type: SYNC
+        # sse
+        stdio: false
+logging:
+  config: classpath:logback.xml

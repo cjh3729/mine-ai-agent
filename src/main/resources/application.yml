@@ -1,0 +1,83 @@
+spring:
+  application:
+    name: mine-ai-agent
+  profiles:
+    active: prod
+
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+# springdoc-openapi????
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.cjh.mineaiagent.controller
+# knife4j???????????????
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: Info
+
+#下面是相关的其他不便展示的配置文件
+#spring:
+#  #  datasource:
+#  #    url: your_url
+#  #    username: my_user
+#  #    password: your_password
+#  #    oracleucp:
+#  #      port-number: 5432
+#  #
+#  autoconfigure:
+#    exclude:
+#      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+#
+#  application:
+#    name: mine-ai-agent
+#  ai:
+#    dashscope:
+#      api-key: your_api_key
+#      chat:
+#        options:
+#          model: qwen-max
+#
+#    #
+#    #    mcp:
+#    #      client:
+#    #        sse:
+#    #          connections:
+#    #            server1:
+#    #              url: http://localhost:8127/sse
+#
+#
+#
+#    #            enabled: true
+#    #        toolcallback:
+#    #          enabled: true
+#    #        sse:
+#    #          enabled: true
+#    #        stdio:
+#    #          servers-configuration: classpath:/mcp-servers.json
+#
+#
+#    #阿里云的向量数据库配置
+#    #    vectorstore:
+#    #      pgvector:
+#    #      index-type: HNSW
+#    #      distance-type: COSINE_DISTANCE
+#    #      dimensions: 1024
+#    #      max-document-batch-size: 10 # Optional: Maximum number of documents per batch
+#    websearch:
+#      api-key: your api-key
